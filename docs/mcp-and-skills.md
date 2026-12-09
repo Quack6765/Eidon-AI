@@ -63,6 +63,21 @@ Details worth knowing:
 
 Keep `EIDON_ENCRYPTION_SECRET` stable across deployments. Changing it makes previously stored OAuth tokens undecryptable and every OAuth server has to be reconnected. See [Configuration](./configuration.md#keep-eidon_encryption_secret-stable).
 
+### Example: Floo
+
+[Floo](https://getfloo.com/docs/guides/mcp) lets you build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Its MCP server is remote and hosted, so it connects the same way as Composio Connect above, with either OAuth or a static API key header.
+
+With an API key:
+
+1. Open **Settings → MCP** and add a server named `Floo` with the Streamable HTTP transport and the URL `https://api.getfloo.com/mcp`.
+2. Add a custom header: name `Authorization`, value `Bearer <your Floo API key>` (the key you use as the `FLOO_KEY` environment variable elsewhere). Header values are encrypted at rest.
+3. Click **Test**. Eidon connects, negotiates the protocol, and lists the server's tools.
+4. Enable the server. Its tools are available to the model as `mcp_floo_<tool-name>`, for example the tools for listing organizations and apps, creating an app, deploying, reading logs, and setting environment variables.
+
+With OAuth instead, skip the header in step 2: click **Test**, then click **Authenticate** when Eidon shows it, and approve the Floo consent page, as in the Composio Connect steps above.
+
+Once connected, you can ask the assistant to deploy and manage apps on Floo, for example: "Use Floo to create an app, deploy it, and show me the latest logs."
+
 ## Vision MCP
 
 A server can be marked as the vision backend. This pairs with the `mcp` vision mode on a provider profile:
